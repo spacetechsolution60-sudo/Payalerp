@@ -1,8 +1,9 @@
 import path from "node:path";
 import dotenv from "dotenv";
 
-// Load root .env
-dotenv.config({ path: path.resolve(__dirname, "../../../.env") });
+if (process.env.VERCEL !== "1") {
+  dotenv.config({ path: path.resolve(__dirname, "../../../.env") });
+}
 
 import express from "express";
 import cors from "cors";

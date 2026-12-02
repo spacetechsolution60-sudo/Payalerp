@@ -18,6 +18,9 @@
     "db:migrate": "npx prisma migrate deploy --schema=packages/database/prisma/schema.prisma",
     "db:seed": "npx tsx packages/database/prisma/seed.ts"
   },
+  "dependencies": {
+    "@prisma/client": "^6.4.1"
+  },
   "devDependencies": {
     "concurrently": "^9.1.2",
     "prisma": "^6.4.1",

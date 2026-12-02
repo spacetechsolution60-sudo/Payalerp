@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm run db:generate && npm --workspace=apps/web run build",
+  "buildCommand": "npm run db:generate && npx esbuild apps/api/src/server.ts --bundle --platform=node --format=cjs --outfile=api/index.js --external:@prisma/client --external:.prisma/client && npm --workspace=apps/web run build",
   "outputDirectory": "apps/web/dist",
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index" },
