@@ -8,6 +8,7 @@
     "packages/*"
   ],
   "scripts": {
+    "postinstall": "npx prisma generate --schema=packages/database/prisma/schema.prisma",
     "dev": "concurrently -n API,WEB -c magenta,cyan \"npm run dev:api\" \"npm run dev:web\"",
     "dev:api": "npm --workspace=apps/api run dev",
     "dev:web": "npm --workspace=apps/web run dev",

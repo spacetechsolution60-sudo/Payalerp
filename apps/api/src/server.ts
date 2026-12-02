@@ -71,6 +71,10 @@ process.on("unhandledRejection", (reason) => {
   console.error("Unhandled Rejection:", reason);
 });
 
-app.listen(port, () => {
-  console.log(`🚀 PayalERP API running at http://localhost:${port}`);
-});
+if (process.env.VERCEL !== "1") {
+  app.listen(port, () => {
+    console.log(`🚀 PayalERP API running at http://localhost:${port}`);
+  });
+}
+
+export default app;
