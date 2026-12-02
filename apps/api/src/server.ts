@@ -22,7 +22,12 @@ const port = Number(process.env.API_PORT || 4000);
 const webOrigin = process.env.WEB_ORIGIN || "http://localhost:5173";
 
 app.use(helmet());
-app.use(cors({ origin: webOrigin, credentials: true }));
+app.use(
+  cors({
+    origin: process.env.VERCEL === "1" ? true : webOrigin,
+    credentials: true,
+  })
+);
 app.use(express.json({ limit: "2mb" }));
 app.use(morgan("dev"));
 
